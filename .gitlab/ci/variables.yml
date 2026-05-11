@@ -9,3 +9,4 @@ variables:
   PYTHON_IMAGE_NAME: root-python-analysis
   CPP_IMAGE_NAME: root-cpp-analysis
   KANIKO_CACHE: "true"
+  KANIKO_CACHE_REPO: ""

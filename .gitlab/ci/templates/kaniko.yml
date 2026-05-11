@@ -12,11 +12,16 @@
     IMAGE_EXTRA_DESTINATIONS: ""
     IMAGE_NO_PUSH: "false"
   script: |
-    echo "Using Kaniko to build ${IMAGE_DESTINATION:-no-push build}"
+    if [ "${IMAGE_NO_PUSH:-false}" = "true" ]; then
+      echo "Using Kaniko to build without pushing"
+    else
+      echo "Using Kaniko to build ${IMAGE_DESTINATION}"
+    fi
     BUILD_CONTEXT="$BUILD_CONTEXT" \
       DOCKERFILE_PATH="$DOCKERFILE_PATH" \
       IMAGE_DESTINATION="$IMAGE_DESTINATION" \
       IMAGE_EXTRA_DESTINATIONS="$IMAGE_EXTRA_DESTINATIONS" \
       IMAGE_NO_PUSH="$IMAGE_NO_PUSH" \
       KANIKO_CACHE="$KANIKO_CACHE" \
+      KANIKO_CACHE_REPO="$KANIKO_CACHE_REPO" \
       sh scripts/kaniko-build.sh

@@ -39,7 +39,12 @@ The script supports:
 - `IMAGE_EXTRA_DESTINATIONS`
 - `IMAGE_NO_PUSH=true`
 - `KANIKO_CACHE=true`
+- `KANIKO_CACHE_REPO`
 - `EXTRA_KANIKO_ARGS`
+
+When `IMAGE_NO_PUSH=true`, the script disables Kaniko layer caching unless
+`KANIKO_CACHE_REPO` is set. Kaniko requires an explicit cache repository for
+cached no-push builds.
 
 ## GitLab image outputs
 
