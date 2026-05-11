@@ -1,0 +1,22 @@
+.kaniko_template:
+  image:
+    name: $CI_KANIKO_IMAGE
+    entrypoint: [""]
+  stage: build
+  variables:
+    BUILD_CONTEXT: "$CI_PROJECT_DIR"
+    DOCKERFILE_PATH: "Dockerfile"
+    # Deliberately no :latest default. Every pushed image should be traceable to
+    # either a Git tag or an immutable commit SHA tag.
+    IMAGE_DESTINATION: "$REGISTRY/$REGISTRY_PATH:sha-$CI_COMMIT_SHORT_SHA"
+    IMAGE_EXTRA_DESTINATIONS: ""
+    IMAGE_NO_PUSH: "false"
+  script: |
+    echo "Using Kaniko to build ${IMAGE_DESTINATION:-no-push build}"
+    BUILD_CONTEXT="$BUILD_CONTEXT" \
+      DOCKERFILE_PATH="$DOCKERFILE_PATH" \
+      IMAGE_DESTINATION="$IMAGE_DESTINATION" \
+      IMAGE_EXTRA_DESTINATIONS="$IMAGE_EXTRA_DESTINATIONS" \
+      IMAGE_NO_PUSH="$IMAGE_NO_PUSH" \
+      KANIKO_CACHE="$KANIKO_CACHE" \
+      sh scripts/kaniko-build.sh

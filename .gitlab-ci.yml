@@ -1,0 +1,25 @@
+include:
+  - local: '.gitlab/ci/variables.yml'
+  - local: '.gitlab/ci/templates/kaniko.yml'
+  - local: '.gitlab/ci/containers.yml'
+
+default:
+  image: alpine:3
+  before_script:
+    - 'echo "Pipeline Type: ${CI_INPUT_PIPELINE_TYPE:-default}"'
+    - 'echo "Branch/Ref: ${CI_COMMIT_REF_NAME}"'
+    - 'echo "Stage: ${CI_JOB_STAGE}"'
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - if: '$CI_COMMIT_TAG'
+      when: always
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - when: never

@@ -1,0 +1,18 @@
+.git
+.github
+.gitlab
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Runtime/generated workshop artifacts
+data/*.root
+output/*
+!output/.gitkeep
+
+# Local/editor noise
+.DS_Store
+.vscode
+.idea

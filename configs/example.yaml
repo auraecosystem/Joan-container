@@ -1,0 +1,27 @@
+tree: Events
+
+input:
+  file: /data/example.root
+
+output:
+  histogram_file: /output/pyroot_hists.root
+
+cuts:
+  - name: positive_px
+    expression: "px > 0.0"
+  - name: momentum_window
+    expression: "p > 0.5 && p < 5.0"
+
+histograms:
+  - name: h_p
+    title: "Momentum;p;Counts"
+    variable: p
+    bins: 100
+    min: 0.0
+    max: 10.0
+  - name: h_theta
+    title: "Polar angle;theta [rad];Counts"
+    variable: theta
+    bins: 90
+    min: 0.0
+    max: 3.2

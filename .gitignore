@@ -1,0 +1,28 @@
+# Generated ROOT files and outputs
+/data/*.root
+/output/*
+!/output/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# CMake/build artifacts
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# Apptainer/Singularity images
+*.sif
+*.simg
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

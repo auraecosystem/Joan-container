@@ -1,0 +1,74 @@
+# Container image jobs.
+#
+# Behavior:
+# - merge requests: build only, no push;
+# - main branch: push :sha-<short-sha>;
+# - tags: push :<tag> and :sha-<short-sha>;
+# - manual/web pipeline with CI_INPUT_PIPELINE_TYPE=containers:
+#   push :<branch-slug>-<short-sha>.
+
+build_python_mr:
+  extends: .kaniko_template
+  variables:
+    DOCKERFILE_PATH: "Dockerfile"
+    IMAGE_NO_PUSH: "true"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+build_cpp_mr:
+  extends: .kaniko_template
+  variables:
+    DOCKERFILE_PATH: "containers/cpp/Dockerfile"
+    IMAGE_NO_PUSH: "true"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+build_python_main:
+  extends: .kaniko_template
+  variables:
+    DOCKERFILE_PATH: "Dockerfile"
+    IMAGE_DESTINATION: "$REGISTRY/$REGISTRY_PATH/$PYTHON_IMAGE_NAME:sha-$CI_COMMIT_SHORT_SHA"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+build_cpp_main:
+  extends: .kaniko_template
+  variables:
+    DOCKERFILE_PATH: "containers/cpp/Dockerfile"
+    IMAGE_DESTINATION: "$REGISTRY/$REGISTRY_PATH/$CPP_IMAGE_NAME:sha-$CI_COMMIT_SHORT_SHA"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+build_python_tag:
+  extends: .kaniko_template
+  variables:
+    DOCKERFILE_PATH: "Dockerfile"
+    IMAGE_DESTINATION: "$REGISTRY/$REGISTRY_PATH/$PYTHON_IMAGE_NAME:$CI_COMMIT_TAG"
+    IMAGE_EXTRA_DESTINATIONS: "$REGISTRY/$REGISTRY_PATH/$PYTHON_IMAGE_NAME:sha-$CI_COMMIT_SHORT_SHA"
+  rules:
+    - if: '$CI_COMMIT_TAG'
+
+build_cpp_tag:
+  extends: .kaniko_template
+  variables:
+    DOCKERFILE_PATH: "containers/cpp/Dockerfile"
+    IMAGE_DESTINATION: "$REGISTRY/$REGISTRY_PATH/$CPP_IMAGE_NAME:$CI_COMMIT_TAG"
+    IMAGE_EXTRA_DESTINATIONS: "$REGISTRY/$REGISTRY_PATH/$CPP_IMAGE_NAME:sha-$CI_COMMIT_SHORT_SHA"
+  rules:
+    - if: '$CI_COMMIT_TAG'
+
+build_python_manual:
+  extends: .kaniko_template
+  variables:
+    DOCKERFILE_PATH: "Dockerfile"
+    IMAGE_DESTINATION: "$REGISTRY/$REGISTRY_PATH/$PYTHON_IMAGE_NAME:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
+  rules:
+    - if: '$CI_INPUT_PIPELINE_TYPE == "containers" && $CI_COMMIT_BRANCH != "main"'
+
+build_cpp_manual:
+  extends: .kaniko_template
+  variables:
+    DOCKERFILE_PATH: "containers/cpp/Dockerfile"
+    IMAGE_DESTINATION: "$REGISTRY/$REGISTRY_PATH/$CPP_IMAGE_NAME:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
+  rules:
+    - if: '$CI_INPUT_PIPELINE_TYPE == "containers" && $CI_COMMIT_BRANCH != "main"'
